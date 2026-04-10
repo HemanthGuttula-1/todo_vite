@@ -55,9 +55,11 @@ function App(){
                    onChange={e=>toggleTodo(todo.id,e.target.checked)} 
                    checked={todo.completed}/>
           </label>
-          {todo.title}
+          {todo.completed
+                    ? <del>{todo.title}</del> 
+                    : <span>{todo.title}</span>}
           <button className="deleteBtn"  
-                  onClick={()=>deleteTodo(todo.id)}>Delete</button> 
+                  onClick={()=>deleteTodo(todo.id)}>delete</button> 
         </li>
         )
       })
